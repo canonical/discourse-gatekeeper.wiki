@@ -31,3 +31,5 @@ The code executing this is broken into:
 * A few functions that take a single path and calculate the hierarchy, title and navigation table path
 * A function that takes a single path and constructs a data structure with all the relevant information for a path
 * A function that gets the iterable with all the relevant files and directories and calls the function to extract all the relevant information for each file and directory
+
+This means that each of the functions can be tested easily using parametrised tests.
