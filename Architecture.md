@@ -22,3 +22,12 @@ The following attributes of the `docs` directories and its files and subdirector
   * For directories and empty files, the title of the grouping on the navigation table
 * The file and directory hierarchy determines the groupings. Each file and sub-directory within a directory is interpreted to be within the grouping associated with that directory.
 * The relative path to the `docs` directory determines the unique identifier for a grouping or page (broken into the hierarchy and replacing `/` with `-` for the relative path)
+* The first H1 or first line determines the title on the navigation table for files with content
+* The file content determines the content of a page
+
+The code executing this is broken into:
+
+* A function that returns a sorted list of files and directories relevant for the documentation
+* A few functions that take a single path and calculate the hierarchy, title and navigation table path
+* A function that takes a single path and constructs a data structure with all the relevant information for a path
+* A function that gets the iterable with all the relevant files and directories and calls the function to extract all the relevant information for each file and directory
