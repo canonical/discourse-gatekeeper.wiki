@@ -33,3 +33,31 @@ The code executing this is broken into:
 * A function that gets the iterable with all the relevant files and directories and calls the function to extract all the relevant information for each file and directory
 
 This means that each of the functions can be tested easily using parametrised tests.
+
+# Interpret documentation stored on discourse
+
+The documentation is stored on discourse as an index topic which includes a navigation table that links to the other topics which contain the documentation shown to the user. The index topic may include content other than the navigation table which will be shown on discourse but not to the documentation reader. This content is often used to indicate to discourse users that the topic relates to the documentation for a charm.
+
+The navigation table looks something like the following:
+
+```markdown
+...
+
+# Navigation
+
+| level | path | navlink |
+| -- | -- | -- |
+| <level 1> | <path 1> | [<navlink title 1>](<navlink link 1>) |
+...
+| <level N> | <path N> | [<navlink title N>](<navlink link N>) |
+```
+
+* `level` is similar to the hierarchy of the file. The larger the value, the more subordinated it is. The previous entry with a lower `level` indicates the parent which is a grouping (as indicated by `navlink`).
+* `path` is similar to the relative path of the file to the `docs` directory and is used to uniquely identify the row in combination with the `level`.
+* `navlink` indicates whether the item is a grouping (the link is empty) or a page (the link points to a page on discourse).
+
+The code executing this is broken into:
+
+* A function that filters the lines of the table and determines whether they should be included based on a regular expression
+* A function that converts that line into a data structure
+* A function that gets the navigation table from the index page and uses the above function to convert to an iterable of a data structure that holds the information about the navigation table
